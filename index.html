@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Triple Fire · Aries Fire Monkey · 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fs:22px;
+  --paper:#fbf4e6; --card:#ffffff; --ink:#24140c; --soft:#5b4636;
+  --red:#a8201a; --ember:#d9541a; --gold:#9a6a06; --gold-l:#f2c14e; --jade:#1f6f5c;
+  --line:#e7d6b8;
+  --disp:'Lora',Georgia,serif; --body:'Atkinson Hyperlegible',Verdana,sans-serif; --han:'Noto Serif SC','Songti SC',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fs);scroll-behavior:smooth}
+body{font-family:var(--body);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--paper);padding-bottom:6.5rem;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+h2{font-family:var(--disp);font-weight:700;font-size:2.1rem;line-height:1.15;color:var(--red)}
+h3{font-family:var(--disp);font-weight:700;font-size:1.35rem;line-height:1.25;color:var(--ink)}
+.kicker{font-size:.85rem;font-weight:700;color:var(--ember);margin-bottom:.3rem}
+.lede{font-size:1.05rem;margin-top:.8rem}
+section{padding:3.4rem 0 1rem}
+.han{font-family:var(--han)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:1.2rem;box-shadow:0 6px 20px rgba(120,60,20,.08)}
+.stack>*+*{margin-top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:3rem;background:var(--red);color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;font-weight:700;font-size:1rem;box-shadow:0 6px 16px rgba(168,32,26,.3)}
+.btn:active{transform:scale(.97)}
+.btn.light{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none}
+.read{margin-top:.9rem;background:#fff;color:var(--jade);border:2px solid var(--jade);border-radius:999px;min-height:2.6rem;padding:.3rem 1rem;font-weight:700;font-size:.9rem}
+.read.on{background:var(--jade);color:#fff}
+select{font-family:inherit;font-size:1rem;padding:.6rem .8rem;min-height:3rem;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+label{font-weight:700;display:block;margin-bottom:.3rem}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+/* text size bar */
+#sizer{position:fixed;top:10px;right:10px;z-index:60;display:flex;gap:4px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+#sizer button{border:0;background:transparent;border-radius:999px;width:46px;height:46px;font-weight:700;color:var(--ink)}
+#sizer button.on{background:var(--red);color:#fff}
+
+/* hero */
+#hero{min-height:100vh;padding:0;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;position:relative;
+  background:radial-gradient(ellipse at 50% 110%,#ff9a3c 0%,#d9541a 22%,#7a1a10 52%,#2a0b07 85%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;padding:0 18px;pointer-events:none;color:#fff7e6}
+.hero-in .pre{font-weight:700;font-size:1rem;color:#ffd9a0}
+.hero-in h1{font-family:var(--disp);font-size:clamp(3.2rem,16vw,6.5rem);line-height:.95;margin:.5rem 0;color:#fff3d1;text-shadow:0 0 30px rgba(255,170,60,.8),0 4px 0 #7a1a10}
+.pills{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+.pill{border-radius:999px;padding:.35rem 1rem;font-size:1rem;background:rgba(0,0,0,.45);color:#fff7e6;border:2px solid rgba(255,217,160,.6)}
+.hero-in .hint{margin-top:1.2rem;font-size:1rem;color:#ffe9c7}
+.down{position:absolute;bottom:7.5rem;left:50%;transform:translateX(-50%);z-index:2;color:#fff3d1;font-size:2rem;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,10px)}}
+
+/* id card */
+.idcard{border-radius:26px;padding:1.3rem;background:linear-gradient(160deg,#fff8ea,#ffe6c4);border:3px solid var(--gold-l);box-shadow:0 14px 40px rgba(160,80,20,.18)}
+.idtop{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.seal{width:4.2rem;height:4.2rem;border-radius:16px;background:var(--red);display:grid;place-items:center;font-family:var(--han);font-size:2.4rem;font-weight:900;color:#fff4e0;box-shadow:inset 0 0 0 3px #fff4e0,inset 0 0 0 6px var(--red);transform:rotate(-4deg);flex:none}
+.glyph{font-size:3.4rem;line-height:1;color:var(--ember)}
+.idname{font-family:var(--disp);font-size:1.7rem;font-weight:700;line-height:1.1;color:var(--red)}
+.row{display:flex;justify-content:space-between;gap:1rem;border-top:2px dashed var(--line);padding:.6rem 0}
+.row b{color:var(--soft);font-weight:700}
+.row span{text-align:right}
+.fires{display:grid;gap:.7rem;margin-top:1rem}
+.fire{display:flex;gap:.8rem;align-items:center;border-radius:18px;padding:.8rem;background:#fff;border:2px solid #f4c79a}
+.fire .n{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--ember);color:#fff;font-weight:700;font-size:1.3rem}
+.big4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.7rem;margin-top:1rem}
+.stat{border-radius:18px;padding:.8rem;background:#fff;border:2px solid var(--line);text-align:center}
+.stat .v{font-family:var(--disp);font-size:2.2rem;font-weight:700;color:var(--red);line-height:1.1}
+.stat .l{font-size:.85rem;color:var(--soft)}
+.point{display:flex;gap:.8rem;padding:.8rem 0;border-top:2px dashed var(--line)}
+.point .pi{font-size:1.6rem;flex:none;width:2.2rem;text-align:center}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(11rem,100%),1fr));gap:.6rem;margin-top:1.2rem}
+.fact{border-radius:16px;padding:.7rem .9rem;background:#fff;border:2px solid var(--line)}
+.fact b{display:block;font-size:.8rem;color:var(--ember)}
+
+/* tap cards */
+.taps{display:grid;gap:.7rem;margin-top:1rem}
+.tapc{border-radius:18px;border:2px solid var(--line);background:#fff;overflow:hidden}
+.tapc button{width:100%;display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;background:transparent;border:0;text-align:left;font-size:1.1rem;font-weight:700;color:var(--ink);min-height:3.4rem}
+.tapc button .ic{font-size:1.7rem}
+.tapc button .arr{margin-left:auto;font-size:1.2rem;transition:transform .3s;color:var(--ember)}
+.tapc.shadow{border-color:#d9b3a8;background:#fff7f4}
+.tapc .tx{display:none;padding:0 1rem 1rem 3.5rem}
+.tapc.on .tx{display:block;animation:fade .4s}
+.tapc.on .arr{transform:rotate(90deg)}
+.tag{font-size:.75rem;font-weight:700;border-radius:8px;padding:.1rem .5rem;margin-left:.3rem;background:#e8f4ef;color:var(--jade)}
+.tapc.shadow .tag{background:#fbe3dd;color:var(--red)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* constellation */
+#constel{width:100%;max-width:560px;display:block;margin:.5rem auto 0;touch-action:manipulation;background:#1b0d22;border-radius:18px}
+.cmsg{text-align:center;min-height:3rem;margin-top:.6rem;font-size:1.05rem}
+
+/* wheel */
+#wheel{width:100%;max-width:460px;margin:1rem auto 0;display:block}
+.wslot{cursor:pointer}
+.rtag{display:inline-block;border-radius:999px;padding:.15rem .8rem;font-size:.9rem;font-weight:700}
+.t-best{background:#fff1cc;color:#7a5200;border:2px solid var(--gold-l)}
+.t-bad{background:#fde2dd;color:var(--red);border:2px solid #f0a59b}
+.t-mid{background:#e2f3ee;color:var(--jade);border:2px solid #9fd3c3}
+
+/* blend */
+.quote{font-family:var(--disp);font-style:italic;font-size:1.4rem;line-height:1.35;text-align:center;color:var(--red);margin:1.2rem auto;max-width:760px}
+
+/* match */
+.meter{position:relative;width:12rem;height:12rem;margin:1rem auto .4rem}
+.meter svg{width:100%;height:100%;transform:rotate(-90deg)}
+.meter .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:3rem;font-weight:700;color:var(--red)}
+.mout{display:none;text-align:center}.mout.on{display:block;animation:fade .5s}
+
+/* 2027 */
+.goat{border-radius:26px;padding:1.4rem;text-align:center;background:linear-gradient(180deg,#a8201a,#6d120d);color:#fff4e0;position:relative;overflow:hidden;border:3px solid var(--gold-l)}
+.goat .bigc{font-family:var(--han);font-size:clamp(4rem,22vw,8rem);font-weight:900;line-height:1;color:#ffd98a;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+.goat h2{color:#fff4e0}
+.count{display:flex;justify-content:center;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.count div{min-width:4.6rem;border-radius:14px;padding:.4rem;background:rgba(0,0,0,.28);border:2px solid rgba(255,217,138,.5)}
+.count b{display:block;font-family:var(--disp);font-size:2rem;line-height:1.1}
+.count span{font-size:.8rem}
+.lantern{position:absolute;top:-6px;width:2.2rem;height:3rem;border-radius:40% 40% 45% 45%;background:radial-gradient(circle at 50% 40%,#ffd08a,#e0472f 60%,#7a1408);box-shadow:0 0 24px rgba(255,180,80,.7);animation:sway 4s ease-in-out infinite;transform-origin:top center}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:1.4rem 0 .8rem}
+.tab{border:2px solid var(--red);background:#fff;color:var(--red);border-radius:14px;min-height:3.2rem;font-size:1rem;font-weight:700}
+.tab.on{background:var(--red);color:#fff}
+.pane{display:none}.pane.on{display:block;animation:fade .4s}
+.bar{margin:1rem 0}
+.bar .lbl{display:flex;justify-content:space-between;font-weight:700;gap:.5rem}
+.track{height:1rem;border-radius:999px;background:#f0e4cf;overflow:hidden;margin-top:.3rem}
+.fill{height:100%;width:0;border-radius:999px;transition:width 1.4s}
+.fill.e{background:linear-gradient(90deg,#a8201a,#e0472f)}
+.fill.w{background:linear-gradient(90deg,#1f6f5c,#3fae8f)}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-weight:700}
+.legend i{display:inline-block;width:1rem;height:1rem;border-radius:4px;margin-right:.3rem;vertical-align:-2px}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.chip{border-radius:999px;padding:.2rem .8rem;border:2px solid var(--line);background:#fff}
+.sw{display:inline-block;width:1rem;height:1rem;border-radius:50%;margin-right:.35rem;vertical-align:-2px;border:1px solid rgba(0,0,0,.3)}
+.balls{display:flex;gap:.6rem;justify-content:center;margin-top:.6rem}
+.ball{width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:1.5rem;font-weight:700;color:#fff;background:radial-gradient(circle at 35% 30%,#ffb27a,var(--ember) 55%,#8a2a0c)}
+
+/* months */
+.months{display:grid;gap:.7rem;margin-top:1rem}
+.month{border-radius:18px;border:2px solid var(--line);background:#fff;overflow:hidden}
+.month.peak{border-color:var(--gold-l);background:#fffaf0}
+.month.care{border-color:#f0a59b;background:#fff7f5}
+.mhead{display:flex;align-items:center;gap:.8rem;font-size:1rem;padding:.8rem 1rem;width:100%;background:transparent;border:0;color:var(--ink);text-align:left;min-height:3.6rem}
+.mhead .mn{font-family:var(--disp);font-size:1.4rem;font-weight:700;width:auto;min-width:2.6em;flex:none;color:var(--red)}
+.mhead .mt{flex:1;font-weight:700}
+.mhead .ms{white-space:nowrap;font-size:1rem}
+.mbody{display:none;padding:0 1rem 1rem}
+.month.on .mbody{display:block;animation:fade .4s}
+.mline{display:flex;gap:.6rem;margin-top:.7rem}
+.mline .tg{flex:none;font-size:.75rem;font-weight:700;border-radius:8px;padding:.15rem .5rem;height:max-content;margin-top:.25rem}
+.tg.e{background:#fde2dd;color:var(--red)} .tg.w{background:#e2f3ee;color:var(--jade)} .tg.t{background:#fff1cc;color:#7a5200}
+
+/* dates */
+.date{display:flex;gap:.9rem;padding:.8rem 0;border-top:2px dashed var(--line);align-items:center}
+.date .d{flex:none;width:4.2rem;text-align:center;border-radius:14px;padding:.3rem;background:#fff1e0;border:2px solid #f4c79a}
+.date .d b{display:block;font-family:var(--disp);font-size:1.6rem;line-height:1.1;color:var(--red)}
+.date .d span{font-size:.8rem;font-weight:700}
+.date.past{opacity:.5}
+
+/* checklist */
+.check{display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 0;border-top:2px dashed var(--line);cursor:pointer}
+.box{flex:none;width:2.2rem;height:2.2rem;border-radius:10px;border:3px solid var(--red);display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.2rem}
+.check.on .box{background:var(--red)}
+.check.on .ct{color:var(--soft)}
+.prog{height:.9rem;border-radius:999px;background:#f0e4cf;overflow:hidden;margin-top:.4rem}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--red));transition:width .5s}
+
+/* fortune */
+.cupwrap{display:flex;flex-direction:column;align-items:center;margin-top:1rem}
+.cup{position:relative;width:150px;height:230px;cursor:pointer}
+.cup .body{position:absolute;bottom:0;left:0;right:0;height:150px;border-radius:12px 12px 26px 26px;background:linear-gradient(90deg,#7a1408,#c2301c 40%,#ff7a5a 55%,#c2301c 70%,#7a1408);border:3px solid var(--gold-l);display:grid;place-items:center;font-family:var(--han);font-size:54px;font-weight:900;color:#ffe9b0;z-index:2}
+.stick{position:absolute;bottom:90px;width:10px;border-radius:4px;background:linear-gradient(90deg,#b8863e,#f5d79a,#b8863e);transform-origin:bottom center}
+.cup.shake{animation:shake .14s linear 9}
+@keyframes shake{25%{transform:rotate(-9deg) translateY(-6px)}75%{transform:rotate(9deg) translateY(-6px)}}
+.stick.out{animation:jump 1s forwards}
+@keyframes jump{to{transform:translateY(-120px) rotate(14deg);opacity:0}}
+.fortune{display:none;margin-top:1.4rem;border-radius:22px;padding:1.3rem;width:100%;max-width:600px;text-align:center;background:#fff8e6;border:4px double var(--gold);box-shadow:0 12px 40px rgba(120,60,20,.2)}
+.fortune.on{display:block;animation:fade .6s}
+.fortune .no{font-family:var(--han);font-size:1.1rem;color:var(--red);font-weight:900}
+.fortune .rank{display:inline-block;margin:.5rem 0;padding:.2rem 1rem;border-radius:999px;background:var(--red);color:#fff;font-weight:700}
+.fortune .verse{font-family:var(--disp);font-style:italic;font-size:1.35rem;line-height:1.35;margin:.6rem 0;color:var(--ink)}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:#fff;border-top:2px solid var(--line);padding:.3rem .2rem calc(.3rem + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--soft);font-size:15px;font-weight:700;padding:.2rem 0;border-radius:12px}
+nav a span{font-size:26px;line-height:1.2}
+nav a.on{color:var(--red);background:#fdeee8}
+footer{text-align:center;color:var(--soft);padding:2.5rem 18px 1.5rem}
+.note{color:var(--soft);font-size:.9rem;margin-top:.7rem}
+.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-200px);background:var(--ink);color:#fff;font-weight:700;padding:.7rem 1.3rem;border-radius:999px;z-index:99;transition:transform .4s;visibility:hidden;text-align:center;max-width:90vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* device adaptability */
+.row{flex-wrap:wrap}.row span{text-align:left;min-width:0}
+.fire>div,.point>div,.date>div,.check .ct,.mline>div,.tapc button>span,.mhead .mt,.idtop>div{min-width:0}
+.tapc button{flex-wrap:nowrap}.tapc button .tag{display:inline-block;margin-left:0;margin-top:.2rem}
+.tapc button>span:nth-child(2){display:flex;flex-direction:column;align-items:flex-start}
+.legend,.bar .lbl{flex-wrap:wrap}
+#sizer button{width:44px;height:44px}
+@media (max-width:360px){html{font-size:min(var(--fs),26px)}nav a{font-size:13px}.fire{padding:.6rem}.fire .n{width:2.2rem;height:2.2rem;font-size:1.1rem}}
+@media (max-width:420px){.wrap{padding:0 12px}.card{padding:1rem}.tapc .tx{padding-left:1rem}.idcard{padding:1rem}.seal{width:3.4rem;height:3.4rem;font-size:2rem}.glyph{font-size:2.6rem}.count div{min-width:3.8rem}.mhead{padding:.7rem .8rem}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+body{touch-action:manipulation;overflow-x:hidden;max-width:100vw}
+*{-webkit-tap-highlight-color:transparent}
+a,button,select,label,svg,canvas,.tapc,.month,.check,.cup,.flip,.wslot,.cstar,.cs{touch-action:manipulation}
+button,.cup,.check,.flip,svg,canvas,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,svg,canvas{max-width:100%}
+p,h1,h2,h3,div,span,b{overflow-wrap:break-word}
+#hero{min-height:100vh;min-height:100svh;height:auto}
+@media (max-width:360px){html{--fs-adj:1}}
+
+@media (max-height:520px) and (orientation:landscape){
+  .hero-in h1{font-size:clamp(44px,15vh,90px)!important}
+  nav a{font-size:0!important;padding:4px 10px!important}nav a span{font-size:22px!important}
+  #hero{padding:20px 0 90px!important}
+}
+@media (max-height:720px){.scrolldown,.down{display:none}}
+</style>
+</head>
+<body>
+
+<div id="sizer" aria-label="Text size">
+  <button data-s="22" aria-label="Normal text">A</button>
+  <button data-s="26" aria-label="Bigger text" style="font-size:20px">A</button>
+  <button data-s="30" aria-label="Biggest text" style="font-size:24px">A</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="sky"></canvas>
+  <div class="hero-in">
+    <div class="pre">Born Wednesday 18 April 1956</div>
+    <h1>Triple<br>Fire</h1>
+    <div class="pills">
+      <span class="pill">♈ Aries Sun</span>
+      <span class="pill"><span class="han">丙申</span> Fire Monkey</span>
+      <span class="pill"><span class="han">山下火</span> Mountain Fire</span>
+    </div>
+    <div class="hint">Tap the sky for fireworks 🎆<br>Use the <b>A A A</b> buttons at the top to make the words bigger.</div>
+  </div>
+</section>
+
+<!-- ME -->
+<section id="me">
+  <div class="wrap">
+    <div class="kicker reveal">Your star profile</div>
+    <h2 class="reveal">Born with fire three times over</h2>
+    <div class="reveal" id="rMe">
+      <p class="lede">Most people have one fire sign in their chart, if any. You have three. You are an <b>Aries</b>, the first fire sign of the West. You were born in a <b>Fire Monkey</b> year, <span class="han">丙申</span>. And the hidden element of 1956 is called <span class="han">山下火</span>, <b>"Fire at the Foot of the Mountain"</b>: a warm, steady campfire that lights up the whole valley.</p>
+    </div>
+    <button class="read reveal" data-r="rMe">🔊 Read this to me</button>
+
+    <div class="idcard reveal" style="margin-top:1.4rem">
+      <div class="idtop">
+        <div class="seal">申</div>
+        <div class="glyph">♈</div>
+        <div><div class="idname">The Bright Spark</div><div style="font-weight:700;color:var(--soft)">Aries · Fire Monkey</div></div>
+      </div>
+      <div style="margin-top:1rem">
+        <div class="row"><b>Birthday</b><span>Wednesday 18 April 1956</span></div>
+        <div class="row"><b>Star sign</b><span>Aries ♈ (the Ram)</span></div>
+        <div class="row"><b>Chinese animal</b><span>Monkey <span class="han">猴</span></span></div>
+        <div class="row"><b>Element</b><span>Fire, in both East and West</span></div>
+        <div class="row"><b>Your lunar year</b><span>12 Feb 1956 to 30 Jan 1957</span></div>
+        <div class="row"><b>Ruling planet</b><span>Mars</span></div>
+      </div>
+      <div class="fires">
+        <div class="fire"><div class="n">1</div><div><b>Aries.</b> The spark that starts everything.</div></div>
+        <div class="fire"><div class="n">2</div><div><b>Fire Monkey.</b> Clever, lively, full of ideas.</div></div>
+        <div class="fire"><div class="n">3</div><div><b>Mountain Fire.</b> A warm glow that people gather around.</div></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:1.2rem" id="rNums">
+      <h3>Your special numbers</h3>
+      <div class="big4">
+        <div class="stat"><div class="v" id="bDays">0</div><div class="l">days until your 71st birthday</div></div>
+        <div class="stat"><div class="v">Sun</div><div class="l">your 2027 birthday is a Sunday</div></div>
+        <div class="stat"><div class="v">7</div><div class="l">your Life Path number</div></div>
+        <div class="stat"><div class="v">6</div><div class="l">your number for 2027</div></div>
+      </div>
+      <div class="point" style="margin-top:.8rem"><div class="pi">🔥</div><div><b>Born at the very end of Aries.</b> 18 April is in the third part of Aries, which is linked with Sagittarius and lucky Jupiter: adventurous, wise and generous. You were also born on the <b>Aries and Taurus "cusp of power"</b>: Aries courage with Taurus patience. A strong mix.</div></div>
+      <div class="point"><div class="pi">🔢</div><div><b>Life Path 7: The Seeker.</b> Thoughtful and wise, with a deep inner life and strong faith or intuition. You like to understand the "why" of things.</div></div>
+      <div class="point"><div class="pi">🏡</div><div><b>2027 is a "6 year" for you.</b> A year of home, family and love. Looking after others, and letting others look after you, is the main story.</div></div>
+      <div class="point"><div class="pi">🎂</div><div><b>Your 71st birthday, Sunday 18 April 2027,</b> falls in the <b>Dragon month</b> of the Chinese calendar. The Dragon is one of the Monkey's best friends, so it is a lucky birthday. In the Western sky, Mars, your ruling planet, has just started moving forward again on 1 April. Your energy comes back just in time to celebrate.</div></div>
+    </div>
+    <button class="read reveal" data-r="rNums">🔊 Read this to me</button>
+  </div>
+</section>
+
+<!-- ARIES -->
+<section id="aries">
+  <div class="wrap">
+    <div class="kicker reveal">Your Western star sign</div>
+    <h2 class="reveal">Aries ♈ the Ram</h2>
+    <div class="reveal" id="rAries"><p class="lede">Aries is the first sign of the zodiac. It begins the astrological year at the start of the northern spring. Aries people are pioneers: brave, honest and full of energy. They say what they think and they get things started.</p></div>
+    <button class="read reveal" data-r="rAries">🔊 Read this to me</button>
+
+    <div class="card reveal" style="margin-top:1.2rem">
+      <h3>Draw your stars</h3>
+      <p>Tap the <b>big glowing star</b>. Then tap the next one. Only 5 stars!</p>
+      <svg id="constel" viewBox="0 0 400 260"></svg>
+      <div class="cmsg" id="cmsg">Tap star number 1.</div>
+      <div style="text-align:center;margin-top:.6rem"><button class="btn light" id="creset">Start again</button></div>
+    </div>
+
+    <div class="facts reveal">
+      <div class="fact"><b>Dates</b>21 March to 19 April</div>
+      <div class="fact"><b>Element</b>Fire</div>
+      <div class="fact"><b>Ruling planet</b>Mars</div>
+      <div class="fact"><b>Symbol</b>The Ram ♈</div>
+      <div class="fact"><b>Body part</b>The head</div>
+      <div class="fact"><b>Birthstone</b>Diamond (April)</div>
+      <div class="fact"><b>Colour</b>Red</div>
+      <div class="fact"><b>Lucky day</b>Tuesday</div>
+      <div class="fact"><b>Flower</b>Sweet pea (April)</div>
+      <div class="fact"><b>Opposite sign</b>Libra</div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:1.6rem">Aries gifts and challenges</h3>
+    <p class="reveal">Tap a card to open it.</p>
+    <div class="taps" id="tapsA"></div>
+  </div>
+</section>
+
+<!-- MONKEY -->
+<section id="monkey">
+  <div class="wrap">
+    <div class="kicker reveal">Your Chinese animal</div>
+    <h2 class="reveal">The Fire Monkey <span class="han">丙申</span></h2>
+    <div class="reveal" id="rMonkey"><p class="lede">The Monkey is the clever one of the Chinese zodiac: quick, funny, inventive and great at solving problems. The most famous Monkey of all is <b>Sun Wukong, the Monkey King</b>, the hero of the old story <i>Journey to the West</i>. A <b>Fire</b> Monkey only comes once every 60 years. It is the most confident and adventurous Monkey of all.</p>
+    <p style="margin-top:.6rem">Famous Fire Monkeys born in 1956 include Tom Hanks, Björn Borg and Martina Navratilova.</p></div>
+    <button class="read reveal" data-r="rMonkey">🔊 Read this to me</button>
+
+    <div class="card reveal" style="margin-top:1.2rem">
+      <h3>The animal wheel</h3>
+      <p>Tap an animal to see if it is a good friend for a Monkey.</p>
+      <svg id="wheel" viewBox="0 0 400 400"></svg>
+      <div id="wheelInfo" style="margin-top:1rem"></div>
+    </div>
+
+    <div class="facts reveal">
+      <div class="fact"><b>Earthly branch</b><span class="han">申</span> Shen</div>
+      <div class="fact"><b>Place in zodiac</b>9th of 12</div>
+      <div class="fact"><b>Natural element</b>Metal</div>
+      <div class="fact"><b>Monkey hours</b>3 pm to 5 pm</div>
+      <div class="fact"><b>Lucky numbers</b>4, 9</div>
+      <div class="fact"><b>Lucky colours</b>White, blue, gold</div>
+      <div class="fact"><b>Best friends</b>Rat, Dragon</div>
+      <div class="fact"><b>Secret friend</b>Snake</div>
+      <div class="fact"><b>Clash</b>Tiger</div>
+      <div class="fact"><b>Next Monkey year</b>2028 (Earth Monkey)</div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:1.6rem">Monkey gifts and challenges</h3>
+    <p class="reveal">Tap a card to open it.</p>
+    <div class="taps" id="tapsM"></div>
+  </div>
+</section>
+
+<!-- BLEND -->
+<section id="blend">
+  <div class="wrap">
+    <div class="kicker reveal">East meets West</div>
+    <h2 class="reveal">The Aries Monkey</h2>
+    <p class="quote reveal">"The Ram has the courage. The Monkey has the clever plan. Together: the person who says 'leave it to me' and then actually does it."</p>
+    <div class="stack" id="rBlend">
+      <div class="card reveal"><h3>🌟 Your gift</h3><p>Energy plus brains. Aries starts things, the Monkey finds a clever way to finish them. You are quick to help, quick to laugh and very hard to keep down.</p></div>
+      <div class="card reveal"><h3>❤️ With family and friends</h3><p>Warm, lively and generous. People enjoy your company because you bring fun and honesty. You show love by doing things for people.</p></div>
+      <div class="card reveal"><h3>⚠️ Watch out for</h3><p>Both signs can be impatient and want things done <b>now</b>. Slowing down a little, and letting others help you, is your growth for the years ahead.</p></div>
+    </div>
+    <button class="read reveal" data-r="rBlend">🔊 Read this to me</button>
+  </div>
+</section>
+
+<!-- MATCH -->
+<section id="match">
+  <div class="wrap">
+    <div class="kicker reveal">Matchmaker</div>
+    <h2 class="reveal">Who goes well with you?</h2>
+    <p class="lede reveal">Choose another person's star sign and Chinese animal. Try your family and friends!</p>
+    <div class="card reveal" style="margin-top:1rem">
+      <label for="mSign">Their star sign</label><select id="mSign"></select>
+      <label for="mAnimal" style="margin-top:.8rem">Their Chinese animal</label><select id="mAnimal"></select>
+      <div style="text-align:center;margin-top:1rem"><button class="btn" id="mGo">Show me 💞</button></div>
+      <div class="mout" id="mOut">
+        <div class="meter"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#f0e4cf" stroke-width="12"/><circle id="mArc" cx="60" cy="60" r="52" fill="none" stroke="#d9541a" stroke-width="12" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" style="transition:stroke-dashoffset 1.5s"/></svg><div class="pct" id="mPct">0%</div></div>
+        <h3 id="mTitle"></h3>
+        <div style="text-align:left;margin-top:.8rem">
+          <div class="point"><div class="pi">♈</div><div><b id="mS1"></b><br><span id="mS2"></span></div></div>
+          <div class="point"><div class="pi">🐒</div><div><b id="mA1"></b><br><span id="mA2"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2027 -->
+<section id="y2027">
+  <div class="wrap">
+    <div class="kicker reveal">Your year ahead</div>
+    <div class="goat reveal">
+      <div class="lantern" style="left:7%"></div><div class="lantern" style="right:7%;animation-delay:-2s"></div>
+      <div class="bigc">丁未</div>
+      <h2>The Year of the Fire Goat</h2>
+      <p style="margin-top:.4rem">Starts Saturday 6 February 2027<br>Ends 25 January 2028</p>
+      <div class="count" id="count"></div>
+    </div>
+
+    <div class="card reveal" style="margin-top:1.2rem" id="rBig">
+      <h3>The big picture: a calm, warm, family year</h3>
+      <div class="point"><div class="pi">😌</div><div><b>Good news first.</b> The Monkey does <b>not</b> clash with the Goat. In 2027 the signs that "offend" the year are the Goat, Ox, Dog and Rat, so the Monkey is free of that worry. Chinese astrologers see 2027 as a steady, normal year for Monkeys, with patience bringing the best rewards.</div></div>
+      <div class="point"><div class="pi">⛰️</div><div><b>The Goat feeds the Monkey.</b> In Chinese elements, the Goat belongs to Earth and the Monkey to Metal. Earth makes Metal, so the year quietly supports you.</div></div>
+      <div class="point"><div class="pi">🔥</div><div><b>Fire meets fire.</b> You were born in a Fire year and 2027 is a Fire year too. In tradition, this brings friends, brothers and sisters, and good company. The only warning: be careful about lending or giving away too much money.</div></div>
+      <div class="point"><div class="pi">🌅</div><div><b>The Western sky: a year of becoming wiser.</b> Saturn, the planet of wisdom and age, is travelling through Aries. Around August it reaches the point where the Sun was on the day you were born. This happens only about every 29 years. It is a milestone year for looking after yourself, and for being respected for your experience.</div></div>
+      <div class="point"><div class="pi">🎉</div><div><b>Joy and grandchildren.</b> Until 26 July, lucky Jupiter is in your zone of fun, creativity and children (and grandchildren). After that it moves to your zone of health and daily routine, where it stays until August 2028, which is very good for wellbeing.</div></div>
+    </div>
+    <button class="read reveal" data-r="rBig">🔊 Read this to me</button>
+
+    <div class="tabs reveal">
+      <button class="tab on" data-t="pRate">⭐ Ratings</button>
+      <button class="tab" data-t="pWest">🔭 Western</button>
+      <button class="tab" data-t="pEast">🏮 Chinese</button>
+      <button class="tab" data-t="pLuck">🍀 Lucky</button>
+    </div>
+
+    <div class="card pane on" id="pRate">
+      <div class="legend"><span><i style="background:#c2301c"></i>Chinese</span><span><i style="background:#2e8d75"></i>Western</span></div>
+      <div id="bars"></div>
+      <p class="note">Scores are out of 5.</p><p><b>Overall:</b> a gentle, steady year. The best parts are family, friends and a lucky birthday season. The main lesson is patience.</p>
+    </div>
+
+    <div class="card pane" id="pWest">
+      <h3>The planets for Aries in 2027</h3>
+      <div class="point"><div class="pi">🪐</div><div><b>Saturn and Neptune in Aries.</b> Two slow planets are in your own sign. Saturn asks for good routines and rest. Neptune brings dreams, faith and imagination.</div></div>
+      <div class="point"><div class="pi">♂</div><div><b>Mars resting, 10 January to 1 April.</b> Mars is your ruling planet. While it moves backwards you may feel more tired than usual. Go slowly. Energy returns in April.</div></div>
+      <div class="point"><div class="pi">♃</div><div><b>Jupiter.</b> In Leo until 26 July: fun, hobbies and grandchildren. Then in Virgo: health and good daily habits. On 3 April and 11 July Jupiter and Saturn work together, which is excellent for plans.</div></div>
+      <div class="point"><div class="pi">🌑</div><div><b>Eclipses</b> fall in your zones of friends and of joy. Some friendships may change, while others become closer.</div></div>
+      <div class="point"><div class="pi">☿</div><div><b>Mercury slows down three times:</b> 9 Feb to 3 Mar, 10 Jun to 4 Jul and 7 to 28 Oct. At these times, check appointments and messages twice.</div></div>
+    </div>
+
+    <div class="card pane" id="pEast">
+      <h3>The Monkey in the Fire Goat year</h3>
+      <div class="point"><div class="pi">🐐</div><div><b>The gentle Goat</b> takes its time. The quick Monkey may feel a bit impatient, but slow and steady works best this year.</div></div>
+      <div class="point"><div class="pi">💰</div><div><b>Money:</b> lots of small wins rather than one big one. Keep an eye on spending and lending.</div></div>
+      <div class="point"><div class="pi">👨‍👩‍👧</div><div><b>Family:</b> home is quiet, but the wider family (cousins, in-laws, relatives far away) becomes more important.</div></div>
+      <div class="point"><div class="pi">🌿</div><div><b>Health:</b> rest well, keep regular check-ups and do not rush. Most care is needed in February and August.</div></div>
+      <div class="point"><div class="pi">🗓️</div><div><b>Best months:</b> April (Dragon), May (Snake) and December (Rat). <b>Careful months:</b> February (Tiger) and November (Pig).</div></div>
+    </div>
+
+    <div class="card pane" id="pLuck">
+      <h3>Your lucky kit for 2027</h3>
+      <div class="point"><div class="pi">🎨</div><div><b>Colours</b><div class="chips"><span class="chip"><span class="sw" style="background:#fff"></span>White</span><span class="chip"><span class="sw" style="background:#2f6fd0"></span>Blue</span><span class="chip"><span class="sw" style="background:#d4a017"></span>Gold</span><span class="chip"><span class="sw" style="background:#c2301c"></span>Red (Aries)</span></div></div></div>
+      <div class="point"><div class="pi">🔢</div><div><b>Numbers</b><div class="chips"><span class="chip">1 (Aries)</span><span class="chip">4</span><span class="chip">9</span></div></div></div>
+      <div class="point"><div class="pi">🍀</div><div><b>Charms</b><div class="chips"><span class="chip">🐉 Dragon</span><span class="chip">🐀 Rat</span><span class="chip">🐍 Snake</span><span class="chip">💎 Diamond</span></div></div></div>
+      <div style="text-align:center;margin-top:1rem"><b>Today's lucky numbers</b><div class="balls" id="todayNum"></div><p class="note">These change every day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MONTHS -->
+<section id="months">
+  <div class="wrap">
+    <div class="kicker reveal">Month by month</div>
+    <h2 class="reveal">Your 2027 calendar</h2>
+    <p class="lede reveal">Tap a month to open it. <b style="color:#7a5200">Gold</b> months are your best months. <b style="color:var(--red)">Pink</b> months are "take it slowly" months.</p>
+    <div class="months" id="monthList"></div>
+  </div>
+</section>
+
+<!-- DATES -->
+<section id="dates">
+  <div class="wrap">
+    <div class="kicker reveal">Save the dates</div>
+    <h2 class="reveal">Important days in 2027</h2>
+    <div style="margin-top:1rem" class="reveal"><button class="btn" id="icsBtn">📅 Put these in my phone calendar</button></div>
+    <div class="card reveal" id="dateList" style="margin-top:1rem"></div>
+    <p class="note">Some star dates may be one day later in Australia.</p>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="remedies">
+  <div class="wrap">
+    <div class="kicker reveal">Make your own luck</div>
+    <h2 class="reveal">The 2027 good luck list</h2>
+    <p class="lede reveal">Tap each one when you have done it. Your ticks are saved.</p>
+    <div class="card reveal" style="margin-top:1rem">
+      <div style="display:flex;justify-content:space-between"><b>Done</b><b id="progTxt">0 / 10</b></div>
+      <div class="prog"><div id="progBar"></div></div>
+      <div id="checkList" style="margin-top:.6rem"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORTUNE -->
+<section id="fortune">
+  <div class="wrap" style="text-align:center">
+    <div class="kicker reveal">Fortune sticks <span class="han">求籤</span></div>
+    <h2 class="reveal">Ask the fortune sticks</h2>
+    <p class="lede reveal">Think of a question about 2027. Then tap the cup or the big button. A stick will fall out with your answer.</p>
+    <div class="cupwrap">
+      <div class="cup" id="cup"><div id="sticks"></div><div class="body">籤</div></div>
+      <button class="btn" id="drawBtn" style="margin-top:1.2rem;font-size:1.15rem;min-height:3.6rem">🎋 Shake the cup</button>
+      <div class="fortune" id="fortuneCard"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family:var(--disp);font-size:1.5rem;color:var(--red)">♈ · 申 · 2027</div>
+  <p style="margin-top:.4rem">Made for an Aries Fire Monkey. Astrology and the Chinese zodiac are traditions to enjoy and think about, not science.</p>
+</footer>
+
+<nav id="nav">
+  <a href="#me" data-s="me"><span>⭐</span>Me</a>
+  <a href="#aries" data-s="aries"><span>♈</span>Aries</a>
+  <a href="#monkey" data-s="monkey"><span>🐒</span>Monkey</a>
+  <a href="#y2027" data-s="y2027"><span>🐐</span>2027</a>
+  <a href="#fortune" data-s="fortune"><span>🎋</span>Sticks</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function save(k,v){try{localStorage.setItem('tf_'+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem('tf_'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+let actx=null;
+function chime(f=[784,988,1319]){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;f.forEach((fr,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.13,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+1.5);o.connect(g).connect(actx.destination);o.start(t+i*.09);o.stop(t+i*.09+1.6)})}catch(e){}}
+
+/* text size */
+(function(){const set=s=>{document.documentElement.style.setProperty('--fs',s+'px');$$('#sizer button').forEach(b=>b.classList.toggle('on',b.dataset.s==s));save('fs',s)};
+$$('#sizer button').forEach(b=>b.onclick=()=>set(b.dataset.s));set(load('fs',22))})();
+
+/* read aloud */
+(function(){
+  const ok='speechSynthesis' in window;let cur=null;
+  $$('.read').forEach(b=>{
+    if(!ok){b.style.display='none';return}
+    b.onclick=()=>{
+      if(cur===b){speechSynthesis.cancel();b.classList.remove('on');b.textContent='🔊 Read this to me';cur=null;return}
+      speechSynthesis.cancel();$$('.read').forEach(x=>{x.classList.remove('on');x.textContent='🔊 Read this to me'});
+      const txt=document.getElementById(b.dataset.r).innerText.replace(/[㐀-鿿]+/g,'').replace(/[♈♃♂☿]/g,'');
+      const u=new SpeechSynthesisUtterance(txt);u.rate=.88;u.lang='en-AU';
+      const v=speechSynthesis.getVoices().find(v=>v.lang==='en-AU')||speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('en'));if(v)u.voice=v;
+      u.onend=()=>{b.classList.remove('on');b.textContent='🔊 Read this to me';cur=null};
+      b.classList.add('on');b.textContent='⏹ Stop reading';cur=b;speechSynthesis.speak(u);
+    };
+  });
+})();
+
+/* hero: embers + fireworks */
+(function(){
+  const c=$('#sky'),x=c.getContext('2d');let W,H,embers=[],parts=[],t=0;
+  function size(){const d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  size();addEventListener('resize',size);
+  const cols=['#ffd98a','#ff9a3c','#ff5a3c','#fff3d1','#ffc14e','#f78fb3'];
+  function burst(px,py){const col=cols[Math.floor(Math.random()*cols.length)];for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,s=Math.random()*4+1.5;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:col})}chime([500+Math.random()*400])}
+  function loop(){
+    t++;x.clearRect(0,0,W,H);
+    if(Math.random()<.5)embers.push({x:Math.random()*W,y:H+5,r:Math.random()*2.5+.8,v:Math.random()*1.2+.5,w:Math.random()*6,l:1});
+    embers=embers.filter(e=>e.l>0&&e.y>-10);
+    for(const e of embers){e.y-=e.v;e.x+=Math.sin((t+e.w*30)/30)*.5;e.l-=.003;x.globalAlpha=e.l;x.fillStyle='#ffb347';x.shadowColor='#ff8a1c';x.shadowBlur=10;x.beginPath();x.arc(e.x,e.y,e.r,0,7);x.fill()}
+    x.shadowBlur=0;
+    parts=parts.filter(p=>p.l>0);
+    for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l-=.012;x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill()}
+    x.globalAlpha=1;
+    if(t%160===60)burst(W*(.2+Math.random()*.6),H*(.15+Math.random()*.25));
+    requestAnimationFrame(loop);
+  }
+  c.addEventListener('pointerdown',e=>{const b=c.getBoundingClientRect();burst(e.clientX-b.left,e.clientY-b.top)});
+  loop();
+})();
+
+/* reveal + nav */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='pRate')fillBars()}}),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+const map={blend:'monkey',match:'monkey',months:'y2027',dates:'y2027',remedies:'y2027'};
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=map[e.target.id]||e.target.id;$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===id))}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section').forEach(s=>navIO.observe(s));
+
+/* birthday countdown */
+(function(){const now=new Date();now.setHours(0,0,0,0);let n=new Date(now.getFullYear(),3,18);if(n<now)n=new Date(now.getFullYear()+1,3,18);
+const d=Math.round((n-now)/864e5);$('#bDays').textContent=d===0?'🎉':d;$('#bDays').nextElementSibling.textContent=d===0?'Happy birthday!':`days until your ${n.getFullYear()-1956}st birthday`.replace('72st','72nd').replace('73st','73rd');})();
+
+/* constellation */
+(function(){
+  const S=[[60,120],[160,95],[205,108],[230,132],[345,190]];
+  const nm=['Hamal','Sheratan','Mesarthim','','41 Arietis'];
+  const svg=$('#constel');let step=0;
+  function build(){
+    step=0;let h='<defs><radialGradient id="sg"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffc14e"/><stop offset="1" stop-color="#ffc14e" stop-opacity="0"/></radialGradient></defs>';
+    for(let i=0;i<50;i++)h+=`<circle cx="${Math.random()*400}" cy="${Math.random()*260}" r="${Math.random()+.3}" fill="#fff" opacity="${Math.random()*.5+.2}"/>`;
+    h+='<g id="clines"></g>';
+    S.forEach((p,i)=>h+=`<g class="cs" data-i="${i}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="30" fill="transparent"/><circle class="halo" cx="${p[0]}" cy="${p[1]}" r="16" fill="url(#sg)"/><circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff"/><text x="${p[0]}" y="${p[1]+36}" text-anchor="middle" fill="#ffe9c7" font-size="16" font-family="Atkinson Hyperlegible" font-weight="700">${i+1}</text></g>`);
+    h+='<text id="ct" x="200" y="40" text-anchor="middle" fill="#ffc14e" font-family="Lora" font-size="30" font-weight="700" opacity="0">A R I E S</text>';
+    svg.innerHTML=h;$('#cmsg').textContent='Tap star number 1.';glow();
+    svg.querySelectorAll('.cs').forEach(g=>g.addEventListener('pointerdown',()=>hit(+g.dataset.i)));
+  }
+  function glow(){svg.querySelectorAll('.halo').forEach((h,i)=>{h.getAnimations().forEach(a=>a.cancel());h.setAttribute('opacity',i<step?1:i===step?1:.3);if(i===step)h.animate([{r:12},{r:26},{r:12}],{duration:1200,iterations:Infinity})})}
+  function hit(i){
+    if(step>=S.length)return;
+    if(i!==step){$('#cmsg').textContent=`Try star number ${step+1}, the big glowing one.`;return}
+    if(step>0){const a=S[step-1],b=S[step];const l=document.createElementNS('http://www.w3.org/2000/svg','line');[['x1',a[0]],['y1',a[1]],['x2',b[0]],['y2',b[1]],['stroke','#ffc14e'],['stroke-width',3],['stroke-linecap','round']].forEach(([k,v])=>l.setAttribute(k,v));$('#clines').appendChild(l)}
+    chime([600+step*80]);step++;glow();
+    $('#cmsg').textContent=step<S.length?(nm[step-1]?`Well done! That was ${nm[step-1]}. Now tap star ${step+1}.`:`Well done! Now tap star ${step+1}.`):'';
+    if(step===S.length){chime([523,659,784,1047]);$('#ct').animate([{opacity:0},{opacity:1}],{duration:1000,fill:'forwards'});
+      $('#cmsg').innerHTML='✨ <b>You drew Aries!</b> In the old Greek story, this is the golden ram that flew through the sky to rescue two children. Its golden fleece was hung in a sacred grove. Brave and kind: a true Aries.'}
+  }
+  $('#creset').onclick=build;build();
+})();
+
+/* tap cards */
+function taps(el,arr){$(el).innerHTML=arr.map(c=>`<div class="tapc ${c[3]?'shadow':''} reveal"><button><span class="ic">${c[0]}</span><span>${c[1]}<span class="tag">${c[3]?'challenge':'gift'}</span></span><span class="arr">▶</span></button><div class="tx">${c[2]}</div></div>`).join('');
+  $$(el+' .tapc').forEach(t=>{io.observe(t);t.querySelector('button').onclick=()=>t.classList.toggle('on')})}
+taps('#tapsA',[
+ ['🦁','Brave','You face problems head on. When others hesitate, you step forward.'],
+ ['🚀','A starter','You love new beginnings and you get things moving.'],
+ ['💬','Honest','You say what you mean. People always know where they stand with you.'],
+ ['⚡','Full of energy','You have a strong spirit and you bounce back quickly.'],
+ ['⏱️','Impatient','Waiting is hard for an Aries. Slowing down helps you, especially this year.',1],
+ ['🌋','Quick temper','Aries anger flares fast and cools fast. A deep breath goes a long way.',1]]);
+taps('#tapsM',[
+ ['🧠','Clever','The Monkey is one of the smartest animals in the zodiac and loves to learn.'],
+ ['😄','Funny','You bring laughter and lightness wherever you go.'],
+ ['🔧','Problem solver','If something is broken, the Monkey finds a way to fix it.'],
+ ['🔥','Fire Monkey confidence','Fire makes the Monkey bold, warm and adventurous.'],
+ ['🙈','Restless','The Monkey gets bored easily and likes to keep busy.',1],
+ ['🎭','A little stubborn','The clever Monkey likes to do things its own way.',1]]);
+
+/* wheel */
+const animals=[
+ ['Rat','鼠','🐀','best',95,'Best friends! Rat, Dragon and Monkey make a lucky team. Clever and successful together.','1948, 1960, 1972, 1984, 1996, 2008, 2020'],
+ ['Ox','牛','🐂','mid',70,'A good pair. The Ox is steady and the Monkey is clever. They respect each other.','1949, 1961, 1973, 1985, 1997, 2009, 2021'],
+ ['Tiger','虎','🐅','bad',35,'The Monkey\'s clash sign, directly opposite on the wheel. Two strong personalities. Be patient with each other.','1950, 1962, 1974, 1986, 1998, 2010, 2022'],
+ ['Rabbit','兔','🐇','mid',60,'Friendly enough. The gentle Rabbit may find the Monkey a little too busy.','1951, 1963, 1975, 1987, 1999, 2011, 2023'],
+ ['Dragon','龍','🐉','best',95,'Best friends! The Dragon and Monkey are a powerful, happy team. Very lucky for you.','1952, 1964, 1976, 1988, 2000, 2012, 2024'],
+ ['Snake','蛇','🐍','best',85,'Your secret friend. The wise Snake and clever Monkey understand each other well, though they sometimes argue.','1953, 1965, 1977, 1989, 2001, 2013, 2025'],
+ ['Horse','馬','🐎','mid',65,'Lively and fun together. Both love to be busy.','1954, 1966, 1978, 1990, 2002, 2014, 2026'],
+ ['Goat','羊','🐐','mid',70,'The ruler of 2027! A kind and easy match. The Goat is gentle, the Monkey brings fun.','1955, 1967, 1979, 1991, 2003, 2015, 2027'],
+ ['Monkey','猴','🐒','mid',70,'Two Monkeys: lots of laughter and ideas. Just take turns being in charge!','1944, 1956, 1968, 1980, 1992, 2004, 2016'],
+ ['Rooster','雞','🐓','mid',65,'Hardworking and clever together. Good friends and good workmates.','1945, 1957, 1969, 1981, 1993, 2005, 2017'],
+ ['Dog','狗','🐕','mid',70,'The loyal Dog and the clever Monkey get along well. A trusting pair.','1946, 1958, 1970, 1982, 1994, 2006, 2018'],
+ ['Pig','豬','🐖','bad',45,'A tricky pair. Small misunderstandings can grow. Kindness and clear words help.','1947, 1959, 1971, 1983, 1995, 2007, 2019']];
+(function(){
+  const svg=$('#wheel'),C=200,R=150;let h=`<circle cx="200" cy="200" r="190" fill="#fff8ea" stroke="#f2c14e" stroke-width="3"/>`;
+  const pos=i=>{const a=(i*30-90)*Math.PI/180;return[C+Math.cos(a)*R,C+Math.sin(a)*R]};
+  h+=`<polygon points="${pos(0)} ${pos(4)} ${pos(8)}" fill="rgba(242,193,78,.15)" stroke="#d4a017" stroke-width="3"/>`;
+  const m=pos(8),tg=pos(2),sn=pos(5);
+  h+=`<line x1="${m[0]}" y1="${m[1]}" x2="${tg[0]}" y2="${tg[1]}" stroke="#c2301c" stroke-width="3" stroke-dasharray="8 6"/><line x1="${m[0]}" y1="${m[1]}" x2="${sn[0]}" y2="${sn[1]}" stroke="#1f6f5c" stroke-width="2.5" stroke-dasharray="3 6"/>`;
+  animals.forEach((a,i)=>{const[x,y]=pos(i);const ring=a[3]==='best'?'#d4a017':a[3]==='bad'?'#c2301c':'#3fae8f';h+=`<g class="wslot" data-i="${i}"><circle cx="${x}" cy="${y}" r="${i===8?34:29}" fill="${i===8?'#a8201a':'#fff'}" stroke="${ring}" stroke-width="${i===8?4:3}"/><text x="${x}" y="${y+10}" text-anchor="middle" font-size="${i===8?32:28}" style="pointer-events:none">${a[2]}</text></g>`});
+  h+=`<text id="wc" x="200" y="200" text-anchor="middle" fill="#a8201a" font-family="Noto Serif SC" font-size="58" font-weight="900">申</text><text id="wn" x="200" y="236" text-anchor="middle" fill="#5b4636" font-size="20" font-weight="700" font-family="Atkinson Hyperlegible">YOU · MONKEY</text>`;
+  svg.innerHTML=h;
+  svg.querySelectorAll('.wslot').forEach(g=>g.addEventListener('pointerdown',()=>show(+g.dataset.i)));
+  function show(i){const a=animals[i];svg.querySelectorAll('.wslot circle').forEach((c,j)=>c.setAttribute('stroke-width',j===i?7:(j===8?4:3)));$('#wc').textContent=a[1];$('#wn').textContent=a[0].toUpperCase();
+    const tag=a[3]==='best'?'<span class="rtag t-best">★ Great friends</span>':a[3]==='bad'?'<span class="rtag t-bad">⚡ Be patient</span>':'<span class="rtag t-mid">🙂 Good friends</span>';
+    $('#wheelInfo').innerHTML=`<h3>${a[2]} Monkey and ${a[0]}</h3><div style="margin:.4rem 0">${tag} <b style="margin-left:.4rem;color:var(--red)">${a[4]}%</b></div><p>${a[5]}</p><p class="note"><b>${a[0]} years:</b> ${a[6]}. (If born in January or February, check the Lunar New Year date.)</p>`;chime([700]);
+    $('#wheelInfo').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  $('#wheelInfo').innerHTML='<p>The <b style="color:#7a5200">gold triangle</b> joins your best friends: the <b>Rat</b> and the <b>Dragon</b>. The <b style="color:var(--jade)">green dotted line</b> goes to your secret friend, the <b>Snake</b>. The <b style="color:var(--red)">red line</b> goes to your clash sign, the <b>Tiger</b>.</p>';
+})();
+
+/* matchmaker */
+const signs=[
+ ['Aries','♈',70,'Two Rams: lots of energy and fun, but who gives way first?'],
+ ['Taurus','♉',55,'Taurus is slow and steady, Aries is fast. Patience makes it work.'],
+ ['Gemini','♊',85,'Lively talk and lots of laughs. A bright, happy pair.'],
+ ['Cancer','♋',45,'Cancer is gentle and sensitive. Aries needs to speak softly.'],
+ ['Leo','♌',95,'Fire and fire! Warm, generous and loyal. One of your best matches.'],
+ ['Virgo','♍',50,'Virgo likes details, Aries likes action. Different, but useful to each other.'],
+ ['Libra','♎',75,'Your opposite sign. Libra brings peace, Aries brings spark. Opposites attract.'],
+ ['Scorpio','♏',55,'Both are strong and determined. Deep respect, some fireworks.'],
+ ['Sagittarius','♐',95,'Fire and fire! Adventure, laughter and honesty. A wonderful match.'],
+ ['Capricorn','♑',45,'Capricorn plans, Aries jumps. Good teamwork if you listen to each other.'],
+ ['Aquarius','♒',85,'Friendly, fun and full of ideas. Great friends and great company.'],
+ ['Pisces','♓',60,'Pisces is dreamy and gentle. Aries protects, Pisces comforts.']];
+(function(){
+  $('#mSign').innerHTML=signs.map((s,i)=>`<option value="${i}">${s[1]} ${s[0]}</option>`).join('');
+  $('#mAnimal').innerHTML=animals.map((a,i)=>`<option value="${i}">${a[2]} ${a[0]}</option>`).join('');
+  $('#mSign').value=4;$('#mAnimal').value=4;
+  $('#mGo').onclick=()=>{const s=signs[+$('#mSign').value],a=animals[+$('#mAnimal').value];const sc=Math.round((s[2]+a[4])/2);
+    $('#mOut').classList.add('on');$('#mArc').style.strokeDashoffset=327;setTimeout(()=>$('#mArc').style.strokeDashoffset=327*(1-sc/100),60);
+    let n=0;const iv=setInterval(()=>{n+=2;if(n>=sc){n=sc;clearInterval(iv)}$('#mPct').textContent=n+'%'},22);
+    $('#mTitle').textContent=sc>=85?'A wonderful match 💫':sc>=70?'A lovely match 💛':sc>=55?'Good, with patience 🌱':'Needs extra kindness ⚡';
+    $('#mS1').textContent=`Aries and ${s[0]}: ${s[2]}%`;$('#mS2').textContent=s[3];
+    $('#mA1').textContent=`Monkey and ${a[0]}: ${a[4]}%`;$('#mA2').textContent=a[5];
+    chime(sc>=70?[659,784,988,1319]:[440,523]);$('#mOut').scrollIntoView({behavior:'smooth',block:'center'})};
+})();
+
+/* 2027 */
+(function(){
+  const target=new Date('2027-02-06T00:00:00+08:00');
+  function tick(){const ms=target-new Date();if(ms<=0){$('#count').innerHTML='<div style="padding:.6rem 1rem"><b style="font-size:1.4rem">🐐 The Goat year has begun!</b></div>';return}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    $('#count').innerHTML=[[d,'days'],[h,'hours'],[m,'minutes'],[s,'seconds']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
+  tick();setInterval(tick,1000);
+  $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));if(b.dataset.t==='pRate')fillBars()});
+  const R=[['❤️ Love and family',4,4.5],['👫 Friends',4.5,4.5],['💰 Money',3.5,3.5],['🌿 Health',3.5,4],['🏡 Home',3.5,3.5],['🍀 Luck',4,4]];
+  $('#bars').innerHTML=R.map(r=>`<div class="bar"><div class="lbl"><span>${r[0]}</span><span><span style="color:#a8201a">${r[1]}</span> and <span style="color:#1f6f5c">${r[2]}</span></span></div><div class="track"><div class="fill e" data-w="${r[1]*20}"></div></div><div class="track"><div class="fill w" data-w="${r[2]*20}"></div></div></div>`).join('');
+  io.observe($('#pRate'));
+  const dt=new Date();let seed=dt.getFullYear()*1000+dt.getMonth()*40+dt.getDate()+7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  const pool=[1,4,9,14,18,19,24,27,36,41,45,49];const p=[];while(p.length<4){const v=pool[Math.floor(rnd()*pool.length)];if(!p.includes(v))p.push(v)}
+  $('#todayNum').innerHTML=p.sort((a,b)=>a-b).map(n=>`<div class="ball">${n}</div>`).join('');
+})();
+function fillBars(){$$('.fill').forEach(f=>f.style.width=f.dataset.w+'%')}
+
+/* months */
+const months=[
+ ['Jan','A slow start',3,'','The last weeks of the Horse year, which was a good year for Monkeys. The Ox month (5 Jan to 3 Feb) is calm and friendly.','Mars, your ruling planet, starts moving backwards on 10 January. You may feel more tired than usual.','Rest, enjoy summer and do not rush.'],
+ ['Feb','New Year, take it easy',2,'care','Lunar New Year is on 6 February. But the Tiger month (4 Feb to 5 Mar) clashes with the Monkey. Take extra care with travel, steps and arguments.','An eclipse on 6 February touches your friendships. Mercury slows down from 9 February: check appointments twice.','Wear something white or gold for New Year. Slow and careful wins.'],
+ ['Mar','Birthday season begins',4,'','The Rabbit month (6 Mar to 4 Apr) is gentle and pleasant.','Mercury moves forward again on 3 March. Around 21 March the Sun enters Aries and your birthday season begins.','Make birthday plans and call old friends.'],
+ ['Apr','Your lucky birthday month',5,'peak','The Dragon month (5 Apr to 5 May) belongs to one of your best friends. Excellent luck.','Mars moves forward again on 1 April: energy returns! On 3 April Jupiter and Saturn work together for you. Your 71st birthday is on Sunday 18 April.','Celebrate! Say yes to invitations and start a new hobby.'],
+ ['May','Happy and warm',4,'peak','The Snake month (6 May to 5 Jun) belongs to your secret friend. Good support from others.','The Sun lights up your money zone. A good time to sort out bills and savings.','A good month for family visits and small treats.'],
+ ['Jun','Home and family talk',3,'','The Horse month (6 Jun to 6 Jul) is lively and neutral.','Mercury slows down from 10 June to 4 July in your home zone. Small repairs, phone or TV trouble, and long family chats.','Check appliances and keep important papers in one safe place.'],
+ ['Jul','Good news for health',4,'','The Goat month (7 Jul to 7 Aug) is friendly to the Monkey.','On 26 July Jupiter moves into your health zone for about a year. Very good for wellbeing and daily routine.','Book any check-ups. Start a gentle new daily habit you enjoy.'],
+ ['Aug','A milestone month',3,'care','The Monkey month (8 Aug to 7 Sep) is your own month, so the spotlight is on you.','A big eclipse on 2 August lights up joy and grandchildren. Around mid-August, Saturn reaches the spot of your birth Sun: a once-in-29-years milestone. Rest and look after yourself.','Do not overdo it. Accept help when it is offered.'],
+ ['Sep','Feeling better',4,'','The Rooster month (8 Sep to 7 Oct) is calm and good for money.','The Sun joins Jupiter in your health zone. A good month for energy and routine.','Enjoy spring walks in the sunshine and time outdoors.'],
+ ['Oct','Check the details',3,'','The Dog month (8 Oct to 7 Nov) is friendly and loyal.','Mercury slows down from 7 to 28 October. Check bills and shared paperwork.','Read letters carefully. Ask for help with forms.'],
+ ['Nov','Gentle with words',3,'care','The Pig month (8 Nov to 6 Dec) can bring small misunderstandings for Monkeys.','The Sun is in your zone of shared things and deep feelings.','Speak kindly and clearly. Let small things go.'],
+ ['Dec','A golden Christmas',5,'peak','The Rat month (7 Dec to 5 Jan) belongs to one of your best friends. Excellent luck to end the year.','Saturn moves forward again just before Christmas. The Sun lights up your zone of faith and travel.','Enjoy Christmas with family. Make a wish for 2028, your own Monkey year!']];
+(function(){
+  const st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+  $('#monthList').innerHTML=months.map(m=>`<div class="month ${m[3]} reveal"><button class="mhead"><span class="mn">${m[0]}</span><span class="mt">${m[1]}<span class="ms" style="display:block;color:${m[3]==='care'?'var(--red)':'#b8860b'}">${st(m[2])}</span></span></button><div class="mbody"><div class="mline"><span class="tg e">Chinese</span><div>${m[4]}</div></div><div class="mline"><span class="tg w">Western</span><div>${m[5]}</div></div><div class="mline"><span class="tg t">Tip</span><div><b>${m[6]}</b></div></div></div></div>`).join('');
+  $$('.month').forEach(el=>{io.observe(el);el.querySelector('.mhead').onclick=()=>el.classList.toggle('on')});
+  const c=new Date();if(c.getFullYear()===2027)$$('.month')[c.getMonth()].classList.add('on');
+})();
+
+/* dates */
+const kd=[
+ ['2027-01-10','Mars starts moving backwards','Rest more until 1 April.'],
+ ['2027-02-06','Lunar New Year: Year of the Fire Goat','Wear white or gold.'],
+ ['2027-02-09','Mercury slows down','Check appointments twice until 3 March.'],
+ ['2027-04-01','Mars moves forward again','Your energy returns.'],
+ ['2027-04-03','Jupiter and Saturn work together','A lucky day for plans.'],
+ ['2027-04-05','Dragon month begins','One of your luckiest months.'],
+ ['2027-04-18','Your 71st birthday 🎂','A lucky Dragon month birthday.'],
+ ['2027-06-10','Mercury slows down','Check home appliances and papers.'],
+ ['2027-07-11','Jupiter and Saturn work together again','Good for finishing plans.'],
+ ['2027-07-26','Jupiter enters Virgo','A lucky year for health begins.'],
+ ['2027-08-02','Total solar eclipse','Joy, creativity and grandchildren.'],
+ ['2027-08-08','Monkey month begins','Your own month: rest and look after yourself.'],
+ ['2027-10-07','Mercury slows down','Check bills and forms until 28 October.'],
+ ['2027-12-07','Rat month begins','A lucky end to the year.']];
+(function(){
+  const now=new Date();
+  $('#dateList').innerHTML=kd.map(k=>{const d=new Date(k[0]+'T12:00:00');return `<div class="date ${d<now?'past':''}"><div class="d"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-AU',{month:'short'})}</span></div><div><b>${k[1]}</b><br>${k[2]}</div></div>`}).join('');
+  $('#icsBtn').onclick=()=>{
+    const pad=s=>s.replace(/-/g,'');const nx=s=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+1);return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+    let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Triple Fire//2027//EN\r\nCALSCALE:GREGORIAN\r\n';
+    kd.forEach((k,i)=>{ics+=`BEGIN:VEVENT\r\nUID:triplefire-${i}-2027@local\r\nDTSTAMP:20261202T000000Z\r\nDTSTART;VALUE=DATE:${pad(k[0])}\r\nDTEND;VALUE=DATE:${nx(k[0])}\r\nSUMMARY:✨ ${k[1]}\r\nDESCRIPTION:${k[2]}\r\nTRANSP:TRANSPARENT\r\nEND:VEVENT\r\n`});
+    ics+='END:VCALENDAR\r\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='My_2027_Lucky_Dates.ics';document.body.appendChild(a);a.click();a.remove();
+    toast('Calendar file ready. Open it to add the dates.')};
+})();
+
+/* checklist */
+const checks=[
+ ['🧧','Wear white, gold or red for Lunar New Year (6 February)'],
+ ['🕯️','Light a candle or say a prayer for the new year'],
+ ['🎂','Celebrate your 71st birthday with people you love'],
+ ['🐉','Keep a little Dragon charm or picture at home'],
+ ['📞','Call or visit a relative you have not seen for a while'],
+ ['🩺','Book a health check-up in the second half of the year'],
+ ['📁','Keep important papers together in one safe place'],
+ ['💛','Do one kind thing for a neighbour or friend'],
+ ['🎨','Try a new hobby or creative project'],
+ ['🙏','Before Christmas, write down three good things from 2027']];
+(function(){
+  let done=load('checks',[]);
+  function draw(){$('#checkList').innerHTML=checks.map((c,i)=>`<div class="check ${done.includes(i)?'on':''}" data-i="${i}"><div class="box">${done.includes(i)?'✓':''}</div><div class="ct"><span style="margin-right:.4rem">${c[0]}</span>${c[1]}</div></div>`).join('');
+    $('#progTxt').textContent=`${done.length} / ${checks.length}`;$('#progBar').style.width=(done.length/checks.length*100)+'%';
+    $$('.check').forEach(el=>el.onclick=()=>{const i=+el.dataset.i;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];save('checks',done);if(done.includes(i))chime([880,1175]);if(done.length===checks.length)toast('All done! A lucky year for you 🐒');draw()})}
+  draw();
+})();
+
+/* fortune sticks */
+const fortunes=[
+ ['Great Fortune','上上','The campfire on the mountain warms the whole valley.','Your warmth draws people to you this year. Family and friends gather around you.'],
+ ['Great Fortune','上上','The Dragon flies beside the Monkey.','A strong helper or good news arrives, especially around your birthday.'],
+ ['Great Fortune','上上','The golden ram crosses the sky safely.','A journey or plan goes well. Trust your courage.'],
+ ['Great Fortune','上上','Peaches ripen in the Monkey King\'s garden.','Something you worked on long ago finally brings sweet rewards.'],
+ ['Great Fortune','上上','Laughter in the house brings luck to the door.','Happy times at home. A family celebration brings joy.'],
+ ['Good Fortune','上吉','Slow steps climb the highest mountain.','Do not hurry. Patience brings you further than speed this year.'],
+ ['Good Fortune','上吉','The old tree gives the best shade.','Your wisdom and experience are valued. Someone needs your advice.'],
+ ['Good Fortune','上吉','A letter from far away brings a smile.','Good news from a relative or old friend is coming.'],
+ ['Good Fortune','上吉','The garden blooms after the rain.','After a quiet or difficult time, things become bright again.'],
+ ['Good Fortune','上吉','The clever Monkey finds the key.','A problem that has worried you has an easy answer. Look again.'],
+ ['Good Fortune','上吉','Small coins fill the jar.','Many small wins add up to something good. Save a little each week.'],
+ ['Good Fortune','上吉','The young bird learns from the old one.','Time with younger family members brings happiness to everyone.'],
+ ['Good Fortune','上吉','Warm tea shared is warmth doubled.','Invite someone over. Sharing time brings luck to both of you.'],
+ ['Good Fortune','上吉','The rat and the dragon guard your door.','Your best-friend signs protect you. December ends the year beautifully.'],
+ ['Middle Fortune','中吉','Read the letter twice before you answer.','Take your time with forms, bills and decisions. Ask for help if needed.'],
+ ['Middle Fortune','中吉','The fire burns longest when it is not rushed.','Look after your energy. Rest is not lazy; it keeps your fire alive.'],
+ ['Middle Fortune','中吉','Give with an open hand, but keep the purse closed.','Be generous with love and time, but careful with lending money.'],
+ ['Middle Fortune','中吉','The goat walks slowly but never falls.','Watch your step, especially in February. Careful is clever.'],
+ ['Middle Fortune','中吉','A soft word turns away a hard heart.','If there is a misunderstanding, gentle words will fix it.'],
+ ['Middle Fortune','中吉','The moon hides, then shines again.','A small worry will pass soon. Better days come quickly.'],
+ ['Middle Fortune','中平','Wait for the mist to lift.','Something is not clear yet. Wait a little before you decide.'],
+ ['Middle Fortune','中平','The Monkey sits still and sees more.','Quiet time brings good ideas. Sit in the garden and think.'],
+ ['Middle Fortune','中平','The old road is the safest road.','Stick with what you know and trust this year. New is not always better.'],
+ ['Middle Fortune','中平','Clouds pass; the mountain stays.','You are stronger than any problem. It will pass and you will still stand tall.']];
+(function(){
+  const cup=$('#cup'),sticks=$('#sticks');let busy=false,used=[];
+  sticks.innerHTML=Array.from({length:9},(_,i)=>`<div class="stick" style="left:${22+i*12}px;transform:rotate(${(i-4)*3}deg);height:${105+((i*37)%30)}px"></div>`).join('');
+  function draw(){if(busy)return;busy=true;$('#fortuneCard').classList.remove('on');cup.classList.remove('shake');void cup.offsetWidth;cup.classList.add('shake');
+    let c=0;const r=setInterval(()=>{chime([200+Math.random()*120]);if(++c>6)clearInterval(r)},140);
+    setTimeout(()=>{const all=[...sticks.children];const s=all[Math.floor(Math.random()*all.length)];s.classList.add('out');
+      if(used.length>=fortunes.length)used=[];let i;do{i=Math.floor(Math.random()*fortunes.length)}while(used.includes(i));used.push(i);const f=fortunes[i];
+      setTimeout(()=>{$('#fortuneCard').innerHTML=`<div class="no">第 ${i+1} 籤 · Stick number ${i+1}</div><div class="rank">${f[0]}</div><div class="verse">"${f[2]}"</div><p style="font-size:1.05rem">${f[3]}</p><p class="note">Tap the cup again for another question.</p>`;
+        $('#fortuneCard').classList.add('on');chime(f[1].startsWith('上')?[523,659,784,1047]:[523,659,784]);s.classList.remove('out');busy=false;$('#fortuneCard').scrollIntoView({behavior:'smooth',block:'center'})},700)},1300)}
+  cup.onclick=draw;$('#drawBtn').onclick=draw;
+})();
+</script>
+</body>
+</html>
